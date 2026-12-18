@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write # version commits and tags
+  pull-requests: write # the "Version packages" pull request
+  id-token: write # npm trusted publishing (OIDC) with provenance
+
+jobs:
+  release:
+    # Off until npm is set up: create the @unfold-ui org, set up trusted publishing (or an NPM_TOKEN secret),
+    # then add the repository variable RELEASE_ENABLED=true (Settings → Secrets and variables → Actions → Variables).
+    if: vars.RELEASE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - name: Open the version PR, or publish when it is merged
+        uses: changesets/action@v2
+        with:
+          version-script: pnpm version-packages
+          publish-script: pnpm release
+          commit-message: 'chore: version packages'
+          pr-title: 'chore: version packages'
+          create-github-releases: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_CONFIG_PROVENANCE: 'true'
+          # Trusted publishing needs no token. If it is not set up on npmjs.com yet,
+          # add an automation token as the NPM_TOKEN secret instead.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

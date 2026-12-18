@@ -1,0 +1,44 @@
+name: Bug report
+description: Something renders wrong, crashes, or jitters while streaming.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. A short clip or the streamed props make most bugs a five-minute fix.
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: Which component, e.g. chart, map, quiz. "renderer" for UnfoldPart/UnfoldProvider.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: props
+    attributes:
+      label: Props
+      description: Click the { } button on the component and paste the props. Remove anything private.
+      render: json
+  - type: input
+    id: model
+    attributes:
+      label: Model and provider
+      placeholder: e.g. claude-sonnet-5-5 via @ai-sdk/anthropic
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: '@unfold-ui/react 0.1.0, ai 7.1, next 16.5, Chrome 159'
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot or clip
+      description: Drag a GIF or video here. "Replay in slow motion" helps catch streaming glitches.

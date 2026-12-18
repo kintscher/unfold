@@ -1,0 +1,111 @@
+/*
+ * Unfold design tokens (see docs/DESIGN.md). Dark is the default showcase theme;
+ * light applies when the root has no `.dark` class.
+ * Import after Tailwind:  @import "@unfold-ui/react/theme.css";
+ */
+
+:root {
+  --background: oklch(0.99 0.002 265);
+  --card: oklch(1 0 0);
+  --surface-2: oklch(0.97 0.003 265);
+  --popover: oklch(1 0 0);
+  --foreground: oklch(0.21 0.006 265);
+  --muted-fg: oklch(0.44 0.012 265);
+  --fg-subtle: oklch(0.56 0.012 265);
+  --fg-faint: oklch(0.72 0.01 265);
+  --border: oklch(0 0 0 / 0.08);
+  --border-strong: oklch(0 0 0 / 0.14);
+  --highlight: oklch(1 0 0 / 0.6);
+  --ghost: oklch(0 0 0 / 0.05);
+  --brand: oklch(0.55 0.18 255);
+  --live: oklch(0.7 0.16 65);
+  --positive: oklch(0.52 0.13 150);
+  --negative: oklch(0.55 0.19 20);
+  --chart-1: #026fd7;
+  --chart-2: #008f7f;
+  --chart-3: #ce7600;
+  --chart-4: #d03765;
+  --chart-5: #7544cd;
+  --chart-6: #269143;
+  --glass: oklch(1 0 0 / 0.72);
+  --crease: oklch(0 0 0 / 0.08);
+  --shadow-frame: 0 0 0 1px var(--border), 0 1px 2px 0 oklch(0 0 0 / 0.04);
+  --shadow-popover: 0 0 0 1px oklch(0 0 0 / 0.08), 0 1px 1px oklch(0 0 0 / 0.02), 0 4px 8px -4px oklch(0 0 0 / 0.04),
+    0 16px 24px -8px oklch(0 0 0 / 0.06);
+  --shadow-dock: 0 0 0 1px var(--border), 0 8px 24px -12px oklch(0 0 0 / 0.12);
+  color-scheme: light;
+}
+
+.dark {
+  --background: oklch(0.155 0.004 265);
+  --card: oklch(0.185 0.005 265);
+  --surface-2: oklch(0.215 0.005 265);
+  --popover: oklch(0.24 0.006 265);
+  --foreground: oklch(0.96 0.003 265);
+  --muted-fg: oklch(0.74 0.01 265);
+  --fg-subtle: oklch(0.62 0.012 265);
+  --fg-faint: oklch(0.45 0.01 265);
+  --border: oklch(1 0 0 / 0.08);
+  --border-strong: oklch(1 0 0 / 0.14);
+  --highlight: oklch(1 0 0 / 0.07);
+  --ghost: oklch(1 0 0 / 0.06);
+  --brand: oklch(0.68 0.17 252);
+  --live: oklch(0.8 0.15 75);
+  --positive: oklch(0.76 0.15 155);
+  --negative: oklch(0.7 0.17 15);
+  --chart-1: #3496ef;
+  --chart-2: #0eb09e;
+  --chart-3: #d28a21;
+  --chart-4: #e64d76;
+  --chart-5: #906ae5;
+  --chart-6: #37b05d;
+  --glass: oklch(0.2 0.005 265 / 0.72);
+  --crease: oklch(0 0 0 / 0.4);
+  --shadow-frame: inset 0 1px 0 0 var(--highlight), 0 0 0 1px var(--border);
+  --shadow-popover: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 0 0 1px oklch(1 0 0 / 0.08), 0 8px 16px -4px oklch(0 0 0 / 0.4),
+    0 24px 32px -8px oklch(0 0 0 / 0.5);
+  --shadow-dock: inset 0 1px 0 oklch(1 0 0 / 0.07), 0 0 0 1px var(--border), 0 16px 40px -16px oklch(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-surface-2: var(--surface-2);
+  --color-popover: var(--popover);
+  --color-muted-foreground: var(--muted-fg);
+  --color-subtle: var(--fg-subtle);
+  --color-faint: var(--fg-faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ghost: var(--ghost);
+  --color-brand: var(--brand);
+  --color-live: var(--live);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+}
+
+/* The width-axis "unfold": numbers land condensed and widen as their digits roll. */
+@keyframes unfold-stretch {
+  from {
+    font-stretch: 78%;
+  }
+  to {
+    font-stretch: 100%;
+  }
+}
+.unfold-stretch {
+  animation: unfold-stretch 900ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .unfold-stretch {
+    animation: none;
+  }
+}

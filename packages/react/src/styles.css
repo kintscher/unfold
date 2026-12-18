@@ -1,0 +1,12 @@
+/*
+ * Build input for dist/styles.css: a precompiled stylesheet for apps without
+ * Tailwind. Usage:  import "@unfold-ui/react/styles.css";
+ * Contains only the utilities Unfold's components use, inside cascade layers,
+ * plus the design tokens. No preflight/reset.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import './theme.css';
+@source './';
+@source not './**/*.test.*';

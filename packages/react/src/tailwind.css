@@ -1,0 +1,11 @@
+/*
+ * For apps that use Tailwind CSS v4. Import once, after Tailwind:
+ *
+ *   @import "tailwindcss";
+ *   @import "@unfold-ui/react/tailwind.css";
+ *
+ * It brings the design tokens and tells Tailwind to scan Unfold's components,
+ * so you need no @source line of your own.
+ */
+@import './theme.css';
+@source './';

@@ -1,0 +1,28 @@
+name: Component request
+description: Propose a new component a model should be able to call.
+labels: [component]
+body:
+  - type: textarea
+    id: answer
+    attributes:
+      label: The answer it would show
+      description: A real prompt, and why markdown or the existing components don't answer it well.
+      placeholder: '"Plan my week around a 9-to-5": a calendar grid beats a bulleted list because…'
+    validations:
+      required: true
+  - type: textarea
+    id: props
+    attributes:
+      label: Sketch of the props
+      description: What the model would fill in, in the order it streams.
+      render: ts
+  - type: textarea
+    id: streaming
+    attributes:
+      label: How it builds while streaming
+      description: What appears first, what grows in place, and what settles at the end.
+  - type: textarea
+    id: interaction
+    attributes:
+      label: Interaction (optional)
+      description: Anything the reader can do with it, and whether it sends a message back into the chat.

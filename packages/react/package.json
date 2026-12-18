@@ -1,0 +1,89 @@
+{
+  "name": "@unfold-ui/react",
+  "version": "0.1.0",
+  "description": "Animated, streaming-native React components for LLM chat: charts, maps, quizzes and more that build themselves while the answer streams.",
+  "keywords": [
+    "generative-ui",
+    "genui",
+    "ai-sdk",
+    "react",
+    "llm",
+    "streaming",
+    "tool-calling",
+    "data-visualization",
+    "motion",
+    "maplibre",
+    "tailwindcss",
+    "chat-ui"
+  ],
+  "license": "MIT",
+  "author": "Yannik Kintscher",
+  "homepage": "https://unfold.kintscher.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kintscher/unfold.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/kintscher/unfold/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./src/theme.css",
+    "./tailwind.css": "./src/tailwind.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./theme.css": "./dist/theme.css",
+      "./tailwind.css": "./dist/tailwind.css",
+      "./styles.css": "./dist/styles.css",
+      "./package.json": "./package.json"
+    }
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsdown && pnpm build:css",
+    "build:css": "tailwindcss -i src/styles.css -o dist/styles.css --minify",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:package": "rm -rf .pack && pnpm pack --pack-destination .pack && publint --pack pnpm --strict && attw .pack/*.tgz --profile esm-only --exclude-entrypoints ./theme.css ./tailwind.css ./styles.css"
+  },
+  "dependencies": {
+    "@number-flow/react": "^0.6.2",
+    "@unfold-ui/core": "workspace:^",
+    "lucide-react": "^1.94.0",
+    "maplibre-gl": "^6.22.0",
+    "motion": "^15.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "ai": "^7.1.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "ai": "^7.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

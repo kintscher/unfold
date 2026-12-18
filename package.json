@@ -1,0 +1,37 @@
+{
+  "name": "unfold",
+  "private": true,
+  "packageManager": "pnpm@12.8.1",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "pnpm --filter playground dev",
+    "build": "pnpm build:packages && pnpm --filter playground build",
+    "build:packages": "pnpm -r --filter './packages/*' build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:e2e": "playwright test -c apps/playground/e2e/playwright.config.ts",
+    "check:packages": "pnpm build:packages && pnpm -r --filter './packages/*' check:package",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build:packages && changeset publish",
+    "record": "node scripts/record.mjs",
+    "reel": "node scripts/reel.mjs"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@changesets/cli": "^3.2.0",
+    "@playwright/test": "1.66.1",
+    "@testing-library/react": "^16.3.3",
+    "gifenc": "^1.0.3",
+    "jsdom": "^31.3.0",
+    "mediabunny": "^1.66.8",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.10",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

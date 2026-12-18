@@ -1,0 +1,13 @@
+# Never upload provider keys. Vercel's default ignore list only covers .env.local files.
+**/.env
+**/.env.*
+!**/.env.example
+
+# Not needed to build the playground
+docs/media
+scripts
+**/*.test.ts
+**/*.test.tsx
+apps/playground/e2e
+.pack
+**/*.tgz
