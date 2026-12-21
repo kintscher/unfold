@@ -1,3 +1,4 @@
+import { REPO_URL } from '../repo';
 import type { Scenario } from './define';
 import { calculatorTradeoffScenarios } from './scenarios/calculator-tradeoff';
 import { compareHeroScenarios } from './scenarios/compare-hero';
@@ -18,13 +19,10 @@ export const SCENARIOS: Scenario[] = [
   ...coreScenarios,
 ];
 
-/** The public repository. TODO(owner): set once the repo is public. */
-export const REPO_URL = 'https://github.com/kintscher/unfold';
-
 /** Shown when a Demo-mode prompt matches no scenario. Public deployments (UNFOLD_DEMO_ONLY=1) point to the repo instead of `.env`. */
 export const FALLBACK_TEXT =
   process.env.UNFOLD_DEMO_ONLY === '1'
-    ? `This demo plays scripted answers, so it only knows the suggested prompts. Try one of them, or [run Unfold with your own API key](${REPO_URL}) to ask anything.`
+    ? `This demo plays scripted answers, so it only knows the suggested prompts. Try one of them, or ${REPO_URL ? `[run Unfold with your own API key](${REPO_URL})` : 'run Unfold with your own API key'} to ask anything.`
     : 'This is **Demo mode**: it plays scripted answers so you can see Unfold without an API key. Try one of the suggested prompts, or add an API key to `apps/playground/.env` to ask anything.';
 
 export function findScenario(text: string): Scenario | undefined {

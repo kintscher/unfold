@@ -2,9 +2,8 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { REPO_URL } from '@/lib/repo';
 import { GitHub, Mark } from './icons';
-
-const REPO = process.env.NEXT_PUBLIC_REPO_URL ?? 'https://github.com/kintscher/unfold';
 
 export function TopBar({ onHome }: { onHome: () => void }) {
   return (
@@ -16,8 +15,8 @@ export function TopBar({ onHome }: { onHome: () => void }) {
           <span className="text-[15px] font-semibold tracking-[-0.02em]">Unfold</span>
         </button>
         <div className="flex items-center gap-0.5">
-          {REPO && (
-            <a href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub repository" className="grid size-8 place-items-center rounded-lg text-subtle transition-colors duration-150 [@media(hover:hover)]:hover:bg-ghost [@media(hover:hover)]:hover:text-foreground">
+          {REPO_URL && (
+            <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label="GitHub repository" className="grid size-8 place-items-center rounded-lg text-subtle transition-colors duration-150 [@media(hover:hover)]:hover:bg-ghost [@media(hover:hover)]:hover:text-foreground">
               <GitHub className="size-4" />
             </a>
           )}
