@@ -48,30 +48,30 @@ export const calculatorTradeoffScenarios: Scenario[] = [
   }),
   defineScenario(tradeoff, {
     id: 'tradeoff',
-    match: /zurich|berlin.*lisbon|lisbon.*berlin/i,
+    match: /z(?:ü|u|ue)rich|berlin.*lisbon|lisbon.*berlin/i,
     intro: 'Each city wins on something different, so it comes down to what you weigh most. Here is how they score for a software engineer; drag the weights to make it yours.',
     input: {
-      title: 'Zurich, Berlin or Lisbon?',
+      title: 'Zürich, Berlin or Lisbon?',
       subtitle: 'For a software engineer, scored 0–10 where 10 is best for you',
       options: [
-        { name: 'Zurich', tagline: 'Top pay, top prices' },
+        { name: 'Zürich', tagline: 'Top pay, top prices' },
         { name: 'Berlin', tagline: 'Startup capital' },
         { name: 'Lisbon', tagline: 'Sun and a growing scene' },
       ],
       criteria: [
-        { label: 'Cost of living', weight: 4, scores: [2, 6, 7], note: 'Zurich rents are among Europe’s highest' },
+        { label: 'Cost of living', weight: 4, scores: [2, 6, 7], note: 'Zürich rents are among Europe’s highest' },
         { label: 'Weather', weight: 2, scores: [4, 3, 9], note: 'Lisbon gets far more sun' },
         { label: 'Tech scene', weight: 4, scores: [7, 9, 6], note: 'Berlin leads on startups' },
         { label: 'English at work', weight: 3, scores: [7, 8, 7], note: 'Easy in tech in all three' },
-        { label: 'Salary', weight: 5, scores: [10, 6, 3], note: 'Zurich pays roughly double Berlin' },
+        { label: 'Salary', weight: 5, scores: [10, 6, 3], note: 'Zürich pays roughly double Berlin' },
         { label: 'Taxes', weight: 3, scores: [8, 4, 4], note: 'Swiss income tax is much lower' },
       ],
       pick: {
-        option: 'Zurich',
+        option: 'Zürich',
         reason: 'Pay and taxes outweigh the cost of living by a clear margin. If sun and lifestyle matter more to you, drag Weather up and Lisbon closes in.',
       },
       source: 'Broad estimates; check current offers and rents',
     },
-    outro: 'Notice how the lead changed hands as each factor arrived: Lisbon leads on lifestyle, Berlin on the tech scene, and Zurich once salary and taxes count.',
+    outro: 'Notice how the lead changed hands as each factor arrived: Lisbon leads on lifestyle, Berlin on the tech scene, and Zürich once salary and taxes count.',
   }),
 ];

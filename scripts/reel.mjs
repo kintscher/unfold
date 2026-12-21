@@ -67,7 +67,7 @@ const SCENES = [
   },
   {
     caption: 'Your pick goes back to the AI.',
-    prompt: 'Plan me a weekend in Lisbon',
+    prompt: 'Plan me a weekend in Zürich',
     start: 'frame',
     speed: 1.9,
     settle: 200,

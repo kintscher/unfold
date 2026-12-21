@@ -15,6 +15,42 @@ export const stepsChoicesQuizScenarios: Scenario[] = [
     text: "Thanks for playing. Space trivia is full of surprises: Saturn overtook Jupiter on moons only recently, and Venus beats Mercury on heat despite being farther from the Sun. Want another round on a different topic?",
   }),
 
+  // The Zürich weekend flow: each option of the Zürich choices below sends one of these prompts.
+  defineScenario(map, {
+    id: 'zurich-sunset',
+    match: /sunset viewpoint walk in z(?:ü|u|ue)rich/i,
+    intro: 'Here’s a walk from the ETH terrace down to the lake that saves the best light for last.',
+    input: {
+      title: 'Zürich’s viewpoints at sunset',
+      subtitle: 'Five stops from the old town to the lake, about 3.5 km on foot',
+      route: true,
+      places: [
+        { name: 'Polyterrasse', lat: 47.3761, lng: 8.5465, description: 'The ETH terrace, with the old town and the Grossmünster towers below.' },
+        { name: 'Lindenhof', lat: 47.373, lng: 8.5408, description: 'A shady hilltop over the Limmat, on the site of a Roman fort.' },
+        { name: 'Grossmünster', lat: 47.3701, lng: 8.5439, description: 'Climb the Karlsturm for a view over the rooftops to the lake.' },
+        { name: 'Quaibrücke', lat: 47.3669, lng: 8.5431, description: 'Where the Limmat leaves the lake, with the Alps on a clear day.' },
+        { name: 'Zürichhorn', lat: 47.3539, lng: 8.5522, description: 'A lakeside park looking west across the water: the sunset spot.' },
+      ],
+      source: 'Viewpoint locations from OpenStreetMap',
+    },
+    outro: 'Start about 90 minutes before sunset, which ranges from about 16:35 in December to 21:25 in June. The Polybahn funicular from Central saves you the climb to the first stop.',
+  }),
+  textScenario({
+    id: 'zurich-food',
+    match: /food and chocolate weekend in z(?:ü|u|ue)rich/i,
+    text: '**Saturday:** start with Luxemburgerli at Sprüngli on Paradeplatz, then have Zürcher Geschnetzeltes with rösti at the Zeughauskeller for lunch. In the evening, share a cheese fondue in the Niederdorf.\n\n**Sunday:** take the train along the lake to the Lindt Home of Chocolate in Kilchberg, with its giant chocolate fountain and a tasting tour.\n\nOne tip: Luxemburgerli keep only a few days, so buy them last if you want to take some home.',
+  }),
+  textScenario({
+    id: 'zurich-art',
+    match: /art and old town weekend in z(?:ü|u|ue)rich/i,
+    text: '**Saturday:** start at the Swiss National Museum next to the main station, then walk into the old town for the Chagall windows in the Fraumünster and the twin towers of the Grossmünster.\n\n**Sunday:** spend the morning at the Kunsthaus, one of Switzerland’s largest art museums, then walk down to the lake for lunch.',
+  }),
+  textScenario({
+    id: 'zurich-mountains',
+    match: /mountain weekend near z(?:ü|u|ue)rich/i,
+    text: '**Saturday:** take the S10 from the main station up the Uetliberg, follow the Planet Trail along the ridge to Felsenegg, and ride the cable car down to Adliswil.\n\n**Sunday:** go further. The Rigi, the “Queen of the Mountains”, is about two hours away by train and cogwheel railway, with lakes in every direction on a clear day.',
+  }),
+
   // The Lisbon weekend flow: each option of the Lisbon choices below sends one of these prompts.
   defineScenario(map, {
     id: 'lisbon-sunset',
@@ -219,6 +255,22 @@ export const stepsChoicesQuizScenarios: Scenario[] = [
       source: 'Beginner’s method: Rubik’s 7-step solution guide, ruwix.com',
     },
     outro: 'Learn one stage at a time. Most people need a few attempts before the last two steps click.',
+  }),
+
+  defineScenario(choices, {
+    id: 'zurich',
+    match: /weekend in z(?:ü|u|ue)rich/i,
+    intro: 'Zürich packs a lot into a weekend: the old town, the lake and the mountains are all close. Pick a mood and I’ll plan it.',
+    input: {
+      question: 'What kind of Zürich weekend?',
+      options: [
+        { label: 'Food & chocolate', description: 'Fondue, Geschnetzeltes and Luxemburgerli', prompt: 'Plan a food and chocolate weekend in Zürich' },
+        { label: 'Art & old town', description: 'Chagall windows, the Kunsthaus and the National Museum', prompt: 'Plan an art and old town weekend in Zürich' },
+        { label: 'Mountains', description: 'Uetliberg and the Rigi, both a train ride away', prompt: 'Plan a mountain weekend near Zürich' },
+        { label: 'Sunset viewpoints', description: 'From the ETH terrace to the lake at golden hour', prompt: 'Plan a sunset viewpoint walk in Zürich' },
+      ],
+    },
+    outro: 'Pick one and I’ll build it.',
   }),
 
   defineScenario(choices, {
