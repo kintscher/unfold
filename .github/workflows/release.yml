@@ -3,6 +3,7 @@ name: Release
 on:
   push:
     branches: [main]
+  workflow_dispatch: # run it by hand from the Actions tab, e.g. for the first publish
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
@@ -13,8 +14,9 @@ permissions:
 
 jobs:
   release:
-    # Off until npm is set up: create the @unfold-ui org, set up trusted publishing (or an NPM_TOKEN secret),
-    # then add the repository variable RELEASE_ENABLED=true (Settings → Secrets and variables → Actions → Variables).
+    # Off until npm is set up: add an NPM_TOKEN secret (the first publish needs one; trusted publishing can
+    # replace it once the packages exist), then add the repository variable RELEASE_ENABLED=true
+    # (Settings → Secrets and variables → Actions → Variables) and run this workflow from the Actions tab.
     if: vars.RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
