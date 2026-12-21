@@ -29,8 +29,10 @@ for (const s of SUGGESTIONS) {
     await page.getByRole('textbox', { name: 'Message' }).press('Enter');
 
     // The reply streams (Stop is shown), then settles (Send is back).
-    await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Send' })).toBeVisible({ timeout: 30_000 });
+    // Exact names: by default a name matches as a substring, so a streamed step like
+    // "…then send it right…" would pass for the composer's Send button mid-stream.
+    await expect(page.getByRole('button', { name: 'Stop', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Send', exact: true })).toBeVisible({ timeout: 30_000 });
 
     // Every component that was drawn has finished building.
     const figures = page.locator('figure[role="figure"]');
