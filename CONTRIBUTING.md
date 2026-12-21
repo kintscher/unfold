@@ -46,4 +46,4 @@ If you change `@unfold-ui/core` or `@unfold-ui/react`, add a changeset:
 pnpm changeset
 ```
 
-Both packages are versioned and released together. Merging the release workflow's "Version packages" pull request publishes to npm.
+Both packages are versioned and released together. Merging the release workflow's "Version packages" pull request stages both packages on npm through trusted publishing. A maintainer then approves them with 2FA, either with `pnpm stage approve` in the repo (one code for both) or on npmjs.com.

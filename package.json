@@ -16,7 +16,7 @@
     "check:packages": "pnpm build:packages && pnpm -r --filter './packages/*' check:package",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "pnpm build:packages && changeset publish",
+    "release": "pnpm build:packages && changeset publish --stage",
     "record": "node scripts/record.mjs",
     "reel": "node scripts/reel.mjs"
   },

@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     branches: [main]
-  workflow_dispatch: # run it by hand from the Actions tab, e.g. for the first publish
+  workflow_dispatch: # run it by hand from the Actions tab
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
@@ -14,9 +14,10 @@ permissions:
 
 jobs:
   release:
-    # Off until npm is set up: add an NPM_TOKEN secret (the first publish needs one; trusted publishing can
-    # replace it once the packages exist), then add the repository variable RELEASE_ENABLED=true
-    # (Settings → Secrets and variables → Actions → Variables) and run this workflow from the Actions tab.
+    # Releases are staged, not published. Both packages trust this workflow on npmjs.com (trusted publishing,
+    # stage-only), so no npm token is stored here. Merging the "Version packages" pull request stages the new
+    # versions; a maintainer then approves them with 2FA: `pnpm stage approve` in the repo (one code for both),
+    # or on npmjs.com. Needs the repository variable RELEASE_ENABLED=true.
     if: vars.RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
@@ -26,9 +27,9 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          registry-url: https://registry.npmjs.org
+          # No registry-url: it writes an .npmrc with a placeholder token that trusted publishing doesn't need.
       - run: pnpm install --frozen-lockfile
-      - name: Open the version PR, or publish when it is merged
+      - name: Open the version PR, or stage the release when it is merged
         uses: changesets/action@v2
         with:
           version-script: pnpm version-packages
@@ -38,7 +39,5 @@ jobs:
           create-github-releases: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_CONFIG_PROVENANCE: 'true'
-          # Trusted publishing needs no token. If it is not set up on npmjs.com yet,
-          # add an automation token as the NPM_TOKEN secret instead.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # pnpm reads its settings from PNPM_CONFIG_*; 0.1.0 went out without provenance under NPM_CONFIG_PROVENANCE.
+          PNPM_CONFIG_PROVENANCE: 'true'
