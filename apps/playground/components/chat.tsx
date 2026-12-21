@@ -8,6 +8,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import { Streamdown } from 'streamdown';
 import type { ModelId, ModelOption } from '@/lib/models';
 import { SUGGESTIONS } from '@/lib/prompts';
+import { REPO_URL } from '@/lib/repo';
 import { Shimmer, TopBar } from './chrome';
 import { Composer } from './composer';
 import { Glyph } from './glyph';
@@ -261,16 +262,14 @@ function useNarrow() {
   );
 }
 
-const REPO = process.env.NEXT_PUBLIC_REPO_URL ?? 'https://github.com/kintscher/unfold';
-
 function DemoNote({ className = '', hosted = false }: { className?: string; hosted?: boolean }) {
   return (
     <p className={`m-0 text-center text-[12px] leading-4 text-faint ${className}`}>
       {hosted ? (
         <>
           This demo plays scripted answers.{' '}
-          {REPO ? (
-            <a href={REPO} target="_blank" rel="noreferrer" className="text-subtle underline decoration-border underline-offset-2 [@media(hover:hover)]:hover:text-foreground">
+          {REPO_URL ? (
+            <a href={REPO_URL} target="_blank" rel="noreferrer" className="text-subtle underline decoration-border underline-offset-2 [@media(hover:hover)]:hover:text-foreground">
               Run it locally
             </a>
           ) : (

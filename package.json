@@ -1,6 +1,7 @@
 {
   "name": "unfold",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@12.8.1",
   "engines": {
     "node": ">=20.19"

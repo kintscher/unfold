@@ -1,5 +1,11 @@
 # Unfold
 
+<p>
+  <a href="https://github.com/kintscher/unfold/actions/workflows/ci.yml"><img src="https://github.com/kintscher/unfold/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://www.npmjs.com/package/@unfold-ui/react"><img src="https://img.shields.io/npm/v/@unfold-ui/react?label=%40unfold-ui%2Freact" alt="npm version of @unfold-ui/react" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></a>
+</p>
+
 **Answers you can see.** Fourteen animated, streaming-native UI components that any LLM can render inside a chat.
 
 <p align="center">
@@ -42,7 +48,7 @@ OPENAI_API_KEY=...                # GPT     (default: gpt-5.5)
 GOOGLE_GENERATIVE_AI_API_KEY=...  # Gemini  (default: gemini-3.5-flash)
 ```
 
-Needs Node 24 and pnpm.
+Needs Node 20.19 or later (24 recommended) and pnpm (`corepack enable` picks the right version).
 
 ## Components
 
